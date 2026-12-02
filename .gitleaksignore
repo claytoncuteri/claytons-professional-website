@@ -1,0 +1,2 @@
+# Test-only placeholder secret in an early commit (not a real key); the test now generates its secret at runtime.
+f3c6e807fea6cd88eff351beb5be802c217ea4ef:tests/unit/token.test.ts:generic-api-key:4

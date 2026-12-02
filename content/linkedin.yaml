@@ -1,0 +1,15 @@
+# Latest from LinkedIn. Newest first. Add one entry each time a post goes live.
+# The homepage shows the top 3. (LinkedIn's post-reading API needs partner approval, so this file is the source.)
+posts:
+  - date: 2026-12-02
+    hook: "My AI agent quietly unscheduled my newsletter."
+    text: "No error. No warning. Here's what happened, and the rule every agent of mine follows now."
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7533926903083147264/"
+  - date: 2026-12-01
+    hook: "I locked my own AI agents out of my inbox."
+    text: "Only one agent can touch my email and my money data. Every other agent has to ask it."
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7533538976092319744/"
+  - date: 2026-11-30
+    hook: "How my AI chief of staff is organized."
+    text: "One agent per area, and one rule: anything public, costly or permanent waits for my yes."
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7533290919752667136/"
