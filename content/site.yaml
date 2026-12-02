@@ -1,0 +1,3 @@
+# Site-wide look. One line changes the colors on every page.
+# Options: blue (the old site's look), navy (navy to baby blue), greengold (deep green and gold)
+theme: navy
