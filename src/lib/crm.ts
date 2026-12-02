@@ -21,6 +21,16 @@ export interface NewContact {
 
 const isDev = () => process.env.NODE_ENV !== "production";
 
+// Flip to true once the GoHighLevel calls below are written and tested. Until then production
+// stays closed, so nobody is told "I'll send the kit" when nothing would be sent.
+const GHL_READY = false;
+
+/** True when sign-ups really go somewhere. Locally the stub stands in (set CRM_OFF=1 to test the closed mode). */
+export function crmConnected(): boolean {
+  if (isDev()) return process.env.CRM_OFF !== "1";
+  return GHL_READY && Boolean(process.env.GHL_API_KEY);
+}
+
 export async function createContact(c: NewContact): Promise<void> {
   if (isDev()) {
     console.info(`[crm stub] would create contact ${maskEmail(c.email)} tag=sbs-ind-${c.industry}`);

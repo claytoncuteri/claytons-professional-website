@@ -45,6 +45,8 @@ export interface HomeData {
   opensource_title: string;
   opensource: { name: string; text: string; link: string }[];
   experience_title: string;
+  resume_link_text: string;
+  resume_href: string;
   experience: { company: string; role: string; dates: string; points: string[]; tags?: string[] }[];
   education: string;
   contact_title: string;
@@ -84,6 +86,9 @@ export interface AiHomeData {
   whats_next: string;
   faq_title: string;
   footer_note: string;
+  closed_title: string;
+  closed_text: string;
+  closed_email: string;
 }
 
 export interface Offer {

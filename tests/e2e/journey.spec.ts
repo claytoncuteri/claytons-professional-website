@@ -8,49 +8,31 @@ function signedJobCardLink(industry: string) {
   return `/ai/job-card?t=${payload}.${sig}`;
 }
 
-test.describe("owner journey: /ai -> sign-up -> check your email", () => {
-  test("headline, industry taps and email field show without scrolling (phone)", async ({ page }, info) => {
-    test.skip(info.project.name !== "phone", "phone check");
+test.describe("sign-ups closed (production until GoHighLevel is connected)", () => {
+  test("/ai shows 'Sign-ups open soon' with the contact email, no form and no 'I'll send the kit'", async ({ page }) => {
     await page.goto("/ai");
-    const vh = page.viewportSize()!.height;
-    for (const loc of [page.locator("h1"), page.getByRole("radio").first(), page.getByLabel("Your email")]) {
-      const box = await loc.boundingBox();
-      expect(box, "element visible").not.toBeNull();
-      expect(box!.y + box!.height).toBeLessThanOrEqual(vh);
+    const soon = page.getByTestId("signups-soon");
+    await expect(soon).toContainText("Sign-ups open soon.");
+    await expect(soon).toContainText("Want a heads-up? Email me at");
+    await expect(soon.getByRole("link")).toHaveAttribute("href", /^mailto:.+@.+/);
+    await expect(page.getByLabel("Your email")).toHaveCount(0);
+    expect(await page.locator("body").innerText()).not.toMatch(/I'll send the kit/);
+  });
+
+  test("check-your-email and an unsigned job-card link show the same message", async ({ page }) => {
+    for (const path of ["/ai/check-your-email", "/ai/job-card"]) {
+      await page.goto(path);
+      await expect(page.getByTestId("signups-soon"), path).toContainText("Sign-ups open soon.");
     }
   });
 
-  test("errors on blur and on submit, then a valid sign-up lands on check-your-email", async ({ page }) => {
-    await page.goto("/ai");
-    const email = page.getByLabel("Your email");
-
-    await page.getByRole("button", { name: "Send me the job card" }).click();
-    await expect(page.locator("#signup-summary")).toContainText("Pick the kind of business you run");
-    await expect(page.locator("#signup-summary")).toContainText("Enter your email address");
-
-    await page.getByRole("radio", { name: "Insurance" }).click();
-    await email.fill("dan@agency");
-    await email.blur();
-    await expect(page.locator("#email-error")).toHaveText(/Enter an email address like name@business.com/);
-    await expect(email).toHaveAttribute("aria-invalid", "true");
-
-    await email.fill("dan@agency.com");
-    await page.getByRole("button", { name: "Send me the job card" }).click();
-    await expect(page).toHaveURL(/\/ai\/check-your-email$/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Check your email to unlock your kit.");
-
-    await page.getByRole("radio", { name: "5-14" }).click();
-    await page.getByRole("radio", { name: "Customer data" }).click();
-    await page.getByRole("button", { name: "Send me the right version" }).click();
-    await expect(page.getByText("Thanks. Your next emails")).toBeVisible();
-  });
-
-  test("touch targets on /ai are at least 44px tall", async ({ page }) => {
-    await page.goto("/ai");
-    const targets = page.locator("#signup label:has(input[type=radio]), #email, #signup button[type=submit]");
-    const n = await targets.count();
-    expect(n).toBeGreaterThan(6);
-    for (let i = 0; i < n; i++) expect((await targets.nth(i).boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  test("the sign-up API says 'open soon' instead of erroring", async ({ request }) => {
+    const res = await request.post("/api/signup", {
+      headers: { origin: "http://localhost:3100" },
+      data: { industry: "clinic", email: "dan@agency.com" },
+    });
+    expect(res.status()).toBe(503);
+    expect((await res.json()).error).toMatch(/^Sign-ups open soon\./);
   });
 });
 
@@ -144,13 +126,14 @@ test.describe("homepage with JavaScript off", () => {
     await expect(page.getByText("Latest from LinkedIn")).toBeVisible();
     expect(text).toMatch(/robot vision course/i);
     expect(text).not.toMatch(/\[CONFIRM\]/);
+    await expect(page.getByRole("link", { name: "Download resume (PDF)" })).toHaveAttribute("href", "/Clayton_Cuteri_Resume.pdf");
   });
 
   test("no /ai page links to another venture", async ({ page }) => {
     for (const path of ["/ai", "/ai/check-your-email", "/ai/job-card"]) {
       await page.goto(path);
       const hrefs = await page.locator("a[href]").evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
-      for (const h of hrefs) expect(new URL(h).host, `${path} -> ${h}`).toMatch(/^localhost:3100$/);
+      for (const h of hrefs.filter((x) => !x.startsWith("mailto:"))) expect(new URL(h).host, `${path} -> ${h}`).toMatch(/^localhost:3100$/);
     }
   });
 });

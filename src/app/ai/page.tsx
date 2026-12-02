@@ -4,6 +4,8 @@ import { AiShell } from "@/components/AiShell";
 import { ApprovalCard } from "@/components/ApprovalCard";
 import { Prose } from "@/components/Prose";
 import { SignupForm } from "@/components/SignupForm";
+import { SignupsSoon } from "@/components/SignupsSoon";
+import { closedCopy, signupsOpen } from "@/lib/signup-status";
 import { getAiHome, getBlock, getFaq, isLive } from "@/lib/pages";
 
 export function generateMetadata(): Metadata {
@@ -16,6 +18,7 @@ export default function AiPage() {
   const safety = getBlock<{ title: string; items: { title: string; text: string }[] }>("safety");
   const teacher = getBlock<{ title: string }>("whos-teaching");
   const faq = getFaq();
+  const open = signupsOpen();
   const privacyHref = isLive("ai/privacy.md") ? "/ai/privacy" : undefined;
   const showNext = ai.whats_next_status === "live" || (process.env.NODE_ENV !== "production" && process.env.SHOW_DRAFTS === "1");
 
@@ -32,7 +35,7 @@ export default function AiPage() {
         <div id="signup" className="glass-card scroll-mt-20 p-4 shadow-[0_20px_50px_-25px_rgba(0,0,0,0.25)] sm:p-7">
           <h2 className="mb-3 text-lg leading-snug font-bold sm:mb-1 sm:text-xl">{ai.form_title}</h2>
           <p className="mb-5 hidden text-[15px] leading-relaxed text-muted sm:block">{ai.form_text}</p>
-          <SignupForm copy={ai} privacyHref={privacyHref} />
+          {open ? <SignupForm copy={ai} privacyHref={privacyHref} /> : <SignupsSoon copy={closedCopy()} />}
           <p className="mt-4 text-[15px] leading-relaxed text-muted sm:hidden">{ai.form_text}</p>
         </div>
       </section>
@@ -98,7 +101,7 @@ export default function AiPage() {
             ))}
           </div>
           <p className="mt-10 text-center">
-            <a href="#signup" className="btn btn-primary">{ai.button}</a>
+            <a href="#signup" className="btn btn-primary">{open ? ai.button : ai.closed_title}</a>
           </p>
         </section>
       )}

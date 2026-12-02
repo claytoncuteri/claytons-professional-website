@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { AiShell } from "@/components/AiShell";
 import { IntakeForm, type IntakeQuestion } from "@/components/IntakeForm";
 import { requirePage } from "@/lib/pages";
+import { SignupsSoon } from "@/components/SignupsSoon";
+import { closedCopy, signupsOpen } from "@/lib/signup-status";
 
 interface Data {
   title: string;
@@ -21,6 +23,15 @@ export const metadata: Metadata = { title: "Check your email | Clayton Cuteri", 
 
 export default function CheckYourEmail() {
   const page = requirePage<Data>("ai/check-your-email.md").data;
+  if (!signupsOpen()) {
+    return (
+      <AiShell showButton={false}>
+        <section className="mx-auto max-w-xl px-4 py-20 sm:px-6">
+          <SignupsSoon copy={closedCopy()} />
+        </section>
+      </AiShell>
+    );
+  }
   return (
     <AiShell showButton={false}>
       <section className="mx-auto max-w-2xl px-4 pt-12 pb-6 sm:px-6">

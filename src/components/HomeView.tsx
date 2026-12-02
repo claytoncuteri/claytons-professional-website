@@ -261,6 +261,11 @@ export function HomeView({ variant, theme }: { variant?: "A" | "B"; theme?: Them
             ))}
           </div>
           <p className="mt-6 leading-relaxed text-muted">{home.education}</p>
+          <p className="mt-4">
+            <a href={home.resume_href} download className="inline-flex min-h-[44px] items-center font-semibold text-accent-text underline underline-offset-4">
+              {home.resume_link_text}
+            </a>
+          </p>
         </Section>
 
         <Section id="contact" title={home.contact_title}>

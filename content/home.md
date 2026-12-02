@@ -124,6 +124,8 @@ opensource:
     link: "/projects/mod-guard"
 
 experience_title: "Experience"
+resume_link_text: "Download resume (PDF)"
+resume_href: "/Clayton_Cuteri_Resume.pdf"
 experience:
   - company: "Amara"
     role: "Chief Operating Officer"

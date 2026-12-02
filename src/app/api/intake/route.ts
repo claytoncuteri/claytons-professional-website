@@ -3,6 +3,7 @@ import { intakeSchema } from "@/lib/schemas";
 import { clientIp, isSameOrigin } from "@/lib/request-guard";
 import { readRef, REF_COOKIE } from "@/lib/token";
 import { saveIntake } from "@/lib/crm";
+import { closedMessage, signupsOpen } from "@/lib/signup-status";
 
 import { intakeLimiter as limiter } from "@/lib/limiters";
 
@@ -30,6 +31,8 @@ export async function POST(req: Request) {
       { status: 429, headers: { "Retry-After": String(wait) } },
     );
   }
+
+  if (!signupsOpen()) return NextResponse.json({ ok: false, closed: true, error: closedMessage() }, { status: 503 });
 
   const ref = readRef(readCookie(req, REF_COOKIE));
   if (!ref) {

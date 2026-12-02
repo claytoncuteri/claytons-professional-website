@@ -3,13 +3,15 @@ import { signupSchema, fieldErrors } from "@/lib/schemas";
 import { clientIp, isSameOrigin } from "@/lib/request-guard";
 import { makeJobCardToken, makeRef, REF_COOKIE, REF_SECONDS } from "@/lib/token";
 import { createContact } from "@/lib/crm";
+import { closedMessage, signupsOpen } from "@/lib/signup-status";
 
 import { signupLimiter as limiter } from "@/lib/limiters";
 const MAX_BODY = 4_096;
 const NEXT_PATH = "/ai/check-your-email";
 
 function siteOrigin(req: Request): string {
-  return (process.env.SITE_URL || new URL(req.url).origin).replace(/\/$/, "");
+  const fallback = process.env.NODE_ENV === "production" ? "https://claytoncuteri.com" : new URL(req.url).origin;
+  return (process.env.SITE_URL || fallback).replace(/\/$/, "");
 }
 
 async function readBody(req: Request): Promise<{ data: Record<string, unknown>; isForm: boolean } | null> {
@@ -44,6 +46,11 @@ export async function POST(req: Request) {
   }
 
   const body = await readBody(req);
+  if (body && !signupsOpen()) {
+    // Not connected yet: say so plainly, store nothing, sign nothing.
+    if (body.isForm) return NextResponse.redirect(new URL("/ai#signup", siteOrigin(req)), 303);
+    return NextResponse.json({ ok: false, closed: true, error: closedMessage() }, { status: 503 });
+  }
   if (!body) {
     return NextResponse.json({ ok: false, error: "Send the form as JSON or a normal form post." }, { status: 400 });
   }

@@ -27,6 +27,10 @@ button: "Send me the job card"
 sending: "Sending..."
 fine_print: "Free. No card. I never sell or share your email."
 error_summary: "Please fix this to continue:"
+# Shown instead of the form until sign-ups are connected (JOB_CARD_SECRET set and GoHighLevel live)
+closed_title: "Sign-ups open soon."
+closed_text: "Want a heads-up? Email me at"
+closed_email: "cuteri.clayton28@gmail.com"
 server_error: "Something went wrong on our side. Please try again in a minute."
 
 steps_title: "How it works"

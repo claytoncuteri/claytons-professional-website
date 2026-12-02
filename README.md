@@ -78,8 +78,10 @@ Checks: `npm run lint`, `npm run typecheck`, `npm test` (unit + integration), `n
 
 | Name | Where | What |
 |---|---|---|
-| `JOB_CARD_SECRET` | server only (Replit Secrets) | Signs job-card links. Required in production. |
-| `SITE_URL` | server | e.g. `https://claytoncuteri.com`; used for the allowed form origin and links |
+| `JOB_CARD_SECRET` | server only (Replit Secrets) | Signs job-card links (32+ characters). Without it, /ai shows "Sign-ups open soon" instead of the form. |
+| `SITE_URL` | server | e.g. `https://claytoncuteri.com`; used for the allowed form origin and links. Defaults to `https://claytoncuteri.com` in production. |
+| `GHL_API_KEY` | server only (Replit Secrets) | GoHighLevel. Sign-ups open only once this is set AND `GHL_READY` in `src/lib/crm.ts` is true (the GHL calls are written). |
+| `CRM_OFF` | local only | `1` shows the closed "Sign-ups open soon" mode in `next dev` |
 | `SHOW_DRAFTS` | local only | `1` shows drafts in `next dev`; ignored in production |
 
 `ADMIN_PASSWORD` from the old site is no longer used and can be deleted from Replit Secrets.
@@ -88,7 +90,7 @@ Nothing secret is ever prefixed `NEXT_PUBLIC_`.
 ## Deploy (Replit)
 
 This repo is the Replit project behind claytoncuteri.com. `.replit` builds with `npm ci && npm run build` and runs `npm run start` (port 5000) on Node 22.
-To go live: merge to `main`, pull in the Replit Git pane, make sure `JOB_CARD_SECRET` and `SITE_URL` are in Secrets, then Deploy / Republish.
+To go live: merge to `main`, pull in the Replit Git pane, then Deploy / Republish. The site runs without secrets: until `JOB_CARD_SECRET` is set and GoHighLevel is connected, /ai says "Sign-ups open soon" with the contact email.
 To roll back: Replit Deployments -> History -> redeploy the previous version (or revert the merge commit and republish).
 
 ## Security basics in place

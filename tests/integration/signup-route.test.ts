@@ -110,3 +110,48 @@ describe("POST /api/intake", () => {
     expect((await intake(post("/api/intake", { staff: "lots" }, { cookie }))).status).toBe(400);
   });
 });
+
+describe("closed mode (no JOB_CARD_SECRET or no CRM yet)", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  function prodWithout(secret: string) {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("JOB_CARD_SECRET", secret);
+    vi.stubEnv("SITE_URL", "");
+  }
+
+  it.each([
+    ["missing secret", ""],
+    ["secret set, GoHighLevel not connected", "int-only-secret-0123456789abcdef0123456789"],
+  ])("sign-up answers 'open soon' without erroring or signing anything (%s)", async (_name, secret) => {
+    prodWithout(secret);
+    const res = await signup(post("/api/signup", { industry: "property", email: "dan@example.com" }));
+    expect(res.status).toBe(503);
+    const data = await res.json();
+    expect(data).toMatchObject({ ok: false, closed: true });
+    expect(data.error).toMatch(/^Sign-ups open soon\. Want a heads-up\? Email me at .+@.+\.$/);
+    expect(res.headers.get("set-cookie")).toBeNull();
+    expect(logs).toHaveLength(0);
+  });
+
+  it("a no-JS form post goes back to /ai on claytoncuteri.com when SITE_URL is missing", async () => {
+    prodWithout("");
+    const res = await signup(post("/api/signup", { industry: "clinic", email: "a@b.co" }, { form: true, origin: "https://claytoncuteri.com" }));
+    expect(res.status).toBe(303);
+    expect(res.headers.get("location")).toBe("https://claytoncuteri.com/ai#signup");
+  });
+
+  it("works locally with the CRM switched off too", async () => {
+    vi.stubEnv("CRM_OFF", "1");
+    const res = await signup(post("/api/signup", { industry: "property", email: "dan@example.com" }));
+    expect(res.status).toBe(503);
+    expect(logs).toHaveLength(0);
+  });
+
+  it("intake answers 'open soon' instead of throwing on a missing secret", async () => {
+    prodWithout("");
+    const res = await intake(post("/api/intake", { staff: "5to14" }, { cookie: `${REF_COOKIE}=forged.sig` }));
+    expect(res.status).toBe(503);
+    expect((await res.json()).closed).toBe(true);
+  });
+});

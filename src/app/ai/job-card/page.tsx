@@ -4,7 +4,9 @@ import type { Metadata } from "next";
 import { AiShell } from "@/components/AiShell";
 import { CopyButton } from "@/components/CopyButton";
 import { getJobCards, isLive, requirePage } from "@/lib/pages";
-import { readJobCardToken } from "@/lib/token";
+import { SignupsSoon } from "@/components/SignupsSoon";
+import { closedCopy, signupsOpen } from "@/lib/signup-status";
+import { hasSecret, readJobCardToken } from "@/lib/token";
 
 interface Data {
   headline: string;
@@ -28,7 +30,17 @@ async function JobCardBody({ searchParams }: { searchParams: Promise<{ t?: strin
   const page = requirePage<Data>("ai/job-card.md").data;
   const { t } = await searchParams;
   await io(); // the expiry check reads the clock, so it runs per request
-  const industry = readJobCardToken(Array.isArray(t) ? t[0] : t);
+  // Without a secret no link can be checked (and none was ever sent), so don't try.
+  const industry = hasSecret() ? readJobCardToken(Array.isArray(t) ? t[0] : t) : null;
+
+  if (!industry && !signupsOpen()) {
+    return (
+      <section className="mx-auto max-w-xl px-4 py-20 sm:px-6">
+        <h1 className="mb-6 text-center text-3xl font-bold">{page.locked_title}</h1>
+        <SignupsSoon copy={closedCopy()} />
+      </section>
+    );
+  }
 
   if (!industry) {
     return (

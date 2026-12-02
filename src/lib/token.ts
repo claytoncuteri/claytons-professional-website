@@ -10,6 +10,12 @@ import { INDUSTRIES, type Industry } from "./schemas";
 
 const DEV_FALLBACK = "dev-only-secret-not-for-production";
 
+/** True when links can be signed: a real secret in production, or the dev fallback locally. */
+export function hasSecret(): boolean {
+  const secret = process.env.JOB_CARD_SECRET;
+  return Boolean(secret && secret.length >= 32) || process.env.NODE_ENV !== "production";
+}
+
 export function getSecret(): string {
   const secret = process.env.JOB_CARD_SECRET;
   if (secret && secret.length >= 32) return secret;
