@@ -1,10 +1,12 @@
 import { NextResponse } from "next/server";
+import { ADMIN_ENABLED, adminDisabledResponse } from "@/lib/adminGate";
 import { cookies } from "next/headers";
 
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "changeme";
 const SESSION_TOKEN = "admin_session";
 
 export async function POST(request: Request) {
+  if (!ADMIN_ENABLED) return adminDisabledResponse();
   const body = await request.json();
   const { password } = body;
 
@@ -26,6 +28,7 @@ export async function POST(request: Request) {
 }
 
 export async function DELETE() {
+  if (!ADMIN_ENABLED) return adminDisabledResponse();
   const cookieStore = await cookies();
   cookieStore.delete(SESSION_TOKEN);
   return NextResponse.json({ success: true });

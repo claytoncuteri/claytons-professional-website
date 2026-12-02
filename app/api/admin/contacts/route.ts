@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { ADMIN_ENABLED, adminDisabledResponse } from "@/lib/adminGate";
 import { cookies } from "next/headers";
 import { getContacts, markContactRead, deleteContact } from "@/lib/db";
 
@@ -8,6 +9,7 @@ async function isAuthenticated(): Promise<boolean> {
 }
 
 export async function GET() {
+  if (!ADMIN_ENABLED) return adminDisabledResponse();
   if (!(await isAuthenticated())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -15,6 +17,7 @@ export async function GET() {
 }
 
 export async function PATCH(request: Request) {
+  if (!ADMIN_ENABLED) return adminDisabledResponse();
   if (!(await isAuthenticated())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -25,6 +28,7 @@ export async function PATCH(request: Request) {
 }
 
 export async function DELETE(request: Request) {
+  if (!ADMIN_ENABLED) return adminDisabledResponse();
   if (!(await isAuthenticated())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
