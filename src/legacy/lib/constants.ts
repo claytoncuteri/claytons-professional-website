@@ -1,6 +1,6 @@
 export const SITE_CONFIG = {
   name: "Clayton Cuteri",
-  title: "Clayton Cuteri | VP of Engineering & AI | CTO | SaaS Leader",
+  title: "Clayton Cuteri | COO, Amara, Inc. | AI Operator | SaaS Leader",
   description:
     "Engineering and AI executive with 8+ years building AI-powered platforms. Experienced in leading cross-functional teams, scaling cloud infrastructure, and shipping AI products.",
   url: "https://claytoncuteri.com",
@@ -23,7 +23,7 @@ export const HERO_STATS = [
 ];
 
 export const ABOUT_TEXT = [
-  "I build AI-driven products and the teams behind them. As VP of Engineering & AI at Amara Social, I lead 25 professionals across 5 cross-functional squads, shipping AI-powered content moderation, recommendation systems, and personalization engines on AWS.",
+  "I build AI-driven products and the teams behind them. I am COO of Amara, Inc., promoted from VP of Engineering & AI to run company operations. As VP, I led 25 professionals across 5 cross-functional squads, shipping AI-powered content moderation, recommendation systems, and personalization engines on AWS.",
   "Before that, I co-founded Dolo Distribution, built the tech from scratch, and led it to a successful exit. I started my career at General Atomics building mission-critical drone software, and at The MITRE Corporation supporting government R&D.",
   "I hold a B.S. in Computer Engineering from the University of Central Florida, an active SECRET security clearance, and a Global Leader of the Year award from the 2024 Asia Icon Awards. When I am not building products, you can find me on the jiu jitsu mats (purple belt), on the golf course, or hosting my podcast.",
   "I am based in Mount Pleasant, SC and open to remote leadership opportunities.",
@@ -31,9 +31,20 @@ export const ABOUT_TEXT = [
 
 export const EXPERIENCE = [
   {
+    company: "Amara, Inc.",
+    title: "Chief Operating Officer",
+    dates: "Sep 2025 - Present",
+    bullets: [
+      "Promoted from VP of Engineering & AI to run company operations, reporting to the CEO",
+      "Led the US launch from plan to live in 4 months",
+      "Co-led negotiation of a $10M raise",
+    ],
+    tech: [],
+  },
+  {
     company: "Amara Social",
     title: "VP of Engineering & AI",
-    dates: "Sep 2021 - Present",
+    dates: "Sep 2021 - Sep 2025",
     bullets: [
       "Built AI content moderation pipeline (Bedrock, Rekognition): 35% reduction in manual review, 85% accuracy",
       "Designed RAG-based recommendation engine: 18% CTR increase, 12% session duration uplift",
