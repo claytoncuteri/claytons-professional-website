@@ -58,7 +58,7 @@ numbers:
 
 proof_title: "Proof, not promises"
 proof:
-  - "COO of Amara, promoted from VP of Engineering & AI to run company operations"
+  - "COO of Amara, Inc., promoted from VP of Engineering & AI to run company operations"
   - "As VP, led 25 people across 5 teams, 6 of them in AI and machine learning"
   - "Wrote pilot-control software for military drones at General Atomics"
   - "Won Lockheed Martin's Battle Robots competition (2017) with a computer-vision targeting robot"
@@ -80,7 +80,7 @@ timeline:
   - year: "2021-25"
     text: "Led AI at Amara: moderation that acts on clear cases and sends the rest to a person, recommendations, and language models on AWS, routed between bigger and smaller Claude models to control cost."
   - year: "2025"
-    text: "Promoted to COO of Amara to run company operations."
+    text: "Promoted to COO of Amara, Inc. to run company operations."
   - year: "2026"
     text: "Run my own businesses on an AI chief of staff. Anything public, costly or permanent waits for my yes."
 
@@ -127,7 +127,7 @@ experience_title: "Experience"
 resume_link_text: "Download resume (PDF)"
 resume_href: "/Clayton_Cuteri_Resume.pdf"
 experience:
-  - company: "Amara"
+  - company: "Amara, Inc."
     role: "Chief Operating Officer"
     dates: "Sep 2025 - Present"
     points:
